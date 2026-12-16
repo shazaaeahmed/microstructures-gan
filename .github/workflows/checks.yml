@@ -1,0 +1,26 @@
+name: checks
+
+on: [push, pull_request]
+
+jobs:
+  data-free-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies (CPU-only PyTorch)
+        run: |
+          pip install torch==$(grep '^torch==' requirements.txt | cut -d= -f3) --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch==' requirements.txt > /tmp/requirements-no-torch.txt
+          pip install -r /tmp/requirements-no-torch.txt
+      - name: Checks that need no data
+        env:
+          MICROGAN_DEVICE: cpu
+        run: |
+          python tests/check_shapes.py
+          python tests/check_gradient_penalty.py
+          python tests/check_metrics.py
+          python tests/check_plot_log.py
+          python tests/check_critic_per_sample.py

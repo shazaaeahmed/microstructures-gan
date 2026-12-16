@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "microgan: 3D GAN for composite microstructures"
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Shaza
+version: "0.1.0-dev"
+license: MIT
+repository-code: "https://github.com/shazaaeahmed/microstructures-gan"
+keywords:
+  - generative adversarial networks
+  - WGAN-GP
+  - microstructure reconstruction
+  - composites
+references:
+  - type: thesis
+    title: "Machine-learning assisted generation of realistic composite microstructures in 3D"
+    authors:
+      - family-names: Ahmed
+        given-names: Shaza
+    thesis-type: "MEng individual project report"
+    institution:
+      name: "Imperial College London"
+    year: 2025
+  - type: article
+    title: "Generating three-dimensional structures from a two-dimensional slice with generative adversarial network-based dimensionality expansion"
+    authors:
+      - family-names: Kench
+        given-names: Steve
+      - family-names: Cooper
+        given-names: Samuel J.
+    journal: "Nature Machine Intelligence"
+    volume: 3
+    start: 299
+    end: 305
+    year: 2021

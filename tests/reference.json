@@ -1,0 +1,227 @@
+{
+  "_about": "Reference values for the checks in tests/. Change only with the update steps in tests/README.md, in their own commit right after the change that alters them (never amended into it, so the recorded commit stays in history).",
+  "data": {
+    "NMC": {
+      "file": "data/NMC/NMC.tif",
+      "sha256": "10b10c2116eca2ed48970a3caf42d5e5ef62bfb8985eb0abcda22e2a2da2d76b",
+      "shape": [
+        252,
+        252,
+        253
+      ],
+      "phase_values": [
+        0,
+        128,
+        255
+      ]
+    },
+    "IdealFibres": {
+      "file": "data/IdealFibres/uniform_hexpacked_8bit_pitch0.5.tif",
+      "sha256": "141b88401e7ee631d816dc0645261443c309f9f44e105ba2915e4ddc136a2d43",
+      "shape": [
+        400,
+        192,
+        206
+      ],
+      "phase_values": [
+        0,
+        255
+      ]
+    }
+  },
+  "patches": {
+    "NMC": {
+      "patch_size": 32,
+      "stride": 16,
+      "num_patches": 2744
+    },
+    "IdealFibres": {
+      "patch_size": 32,
+      "stride": 16,
+      "num_patches": 2904
+    }
+  },
+  "training_check": {
+    "seed": 42,
+    "num_patches": 40,
+    "architectures": {
+      "baseline": {
+        "gen": "44bb24f43852034e",
+        "disc": "228031db4030f819",
+        "commit": "093cb52",
+        "date": "2026-12-11",
+        "reason": "Critic BatchNorm3d removed: no normalisation in the critic, so each patch's score depends on that patch only, as WGAN-GP's per-sample gradient penalty assumes",
+        "environment": {
+          "device": "cpu",
+          "cpu_threads": 5,
+          "torch_version": "2.15.0",
+          "numpy_version": "2.5.4",
+          "machine": "Darwin arm64"
+        },
+        "settings": {
+          "dataset": "NMC",
+          "data_path": [
+            "data/NMC/NMC.tif"
+          ],
+          "img_channels": 3,
+          "image_type": "nphase",
+          "img_size": 32,
+          "patch_stride": 16,
+          "z_channels": 32,
+          "lz": 4,
+          "dk": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "ds": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "df": [
+            3,
+            64,
+            128,
+            256,
+            1
+          ],
+          "dp": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "gk": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "gs": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "gf": [
+            32,
+            256,
+            128,
+            64,
+            3
+          ],
+          "gp": [
+            2,
+            2,
+            2,
+            3
+          ],
+          "num_epochs": 20,
+          "batch_size": 8,
+          "lrg": 0.0002,
+          "lrd": 0.0002,
+          "beta1": 0.5,
+          "beta2": 0.999,
+          "Lambda": 10,
+          "critic_iters": 5,
+          "deterministic": true,
+          "num_workers": 0,
+          "checkpoint_every": 500,
+          "graphs_every": 500
+        },
+        "history": [
+          {
+            "gen": "86b070d80f0ff77d",
+            "disc": "e6d7689b5a04c98a",
+            "commit": "886b128",
+            "date": "2026-12-10",
+            "replaced_because": "Layers built from img_size with networks.layer_settings, 4^3 noise grid in training, {4,2,2} padding, no centre crop, critic ends in one score per patch",
+            "settings": {
+              "dataset": "NMC",
+              "data_path": [
+                "data/NMC/NMC.tif"
+              ],
+              "img_channels": 3,
+              "image_type": "nphase",
+              "img_size": 32,
+              "patch_stride": 16,
+              "z_channels": 32,
+              "dk": [
+                4,
+                4,
+                4,
+                1
+              ],
+              "ds": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "df": [
+                3,
+                64,
+                128,
+                256,
+                1
+              ],
+              "dp": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "gk": [
+                8,
+                4,
+                4,
+                4
+              ],
+              "gs": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "gf": [
+                32,
+                256,
+                128,
+                64,
+                3
+              ],
+              "gp": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "num_epochs": 20,
+              "batch_size": 8,
+              "lrg": 0.0002,
+              "lrd": 0.0002,
+              "beta1": 0.5,
+              "beta2": 0.999,
+              "Lambda": 10,
+              "critic_iters": 5,
+              "deterministic": true,
+              "num_workers": 0,
+              "checkpoint_every": 500,
+              "graphs_every": 500
+            }
+          },
+          {
+            "gen": "a120d5b18defb043",
+            "disc": "7780901e9fd93466",
+            "commit": "3d0268a",
+            "date": "2026-12-10",
+            "replaced_because": "Critic BatchNorm3d removed: no normalisation in the critic, so each patch's score depends on that patch only, as WGAN-GP's per-sample gradient penalty assumes"
+          }
+        ]
+      }
+    }
+  }
+}

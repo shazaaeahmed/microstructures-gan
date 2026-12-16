@@ -1,0 +1,11 @@
+# Store and check out every text file with LF line endings, so an editor or script
+# that switches a file's endings can't make git report every line as changed
+* text=auto eol=lf
+
+# Never touch the bytes of these
+*.png binary
+*.tif binary
+*.tiff binary
+*.h5 binary
+*.hdf5 binary
+*.pdf binary
