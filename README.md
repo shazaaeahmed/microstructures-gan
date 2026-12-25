@@ -27,10 +27,10 @@ This repository develops the code from my MEng individual project at Imperial Co
   - a generator output that was cropped, discarding 7/8 of it
   - a generator update schedule that drifted at epoch boundaries
   - a DataLoader crash on macOS
-- **Current:** in short GPU runs at 32³, the critic behaves as WGAN-GP theory predicts, and the estimated distance between real and generated data falls steadily. The figure below shows the Wasserstein estimate before and after the batch-norm fix, from two 15-minute runs on an NVIDIA T4 (NMC, same seed and settings).
+- **Current:** in short GPU runs at 32³, the critic behaves as WGAN-GP theory predicts, and the estimated distance between real and generated data falls overall. The figure below shows the Wasserstein estimate before and after the batch-norm fix, from two 15-minute runs on an NVIDIA T4 (NMC, same seed and settings).
 - **Next:** a full baseline run (20 epochs at 32³), evaluated against the criteria below. After that comes training to convergence, then tuning (learning rates, spectral normalisation, two-time-scale updates) and the fibre dataset.
 
-![Wasserstein estimate during training: with batch norm in the critic it swings between 0 and 2,300; without it, it falls smoothly from about 800 to 90](docs/figures/wasserstein_batchnorm.png)
+![Wasserstein estimate during training: with batch norm in the critic it swings between 0 and 2,300; without it, it drops sharply from about 800 to 200, then falls slowly to about 90](docs/figures/wasserstein_batchnorm.png)
 
 ## Validation
 
